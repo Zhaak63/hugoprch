@@ -67,7 +67,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* taped photos */
 .ph{position:relative;background:#fff;padding:12px 12px 10px;box-shadow:0 14px 28px -10px rgba(40,28,10,.45),0 1px 2px rgba(0,0,0,.2);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
-.ph:hover{transform:rotate(0deg) scale(1.025)!important;box-shadow:0 26px 40px -12px rgba(40,28,10,.5)}
+.ph:hover{transform:rotate(0deg) scale(1.02)!important;box-shadow:0 26px 40px -12px rgba(40,28,10,.5)}
 .ph .im{overflow:hidden;background:#ddd}
 .ph figcaption{margin-top:8px;padding:0 2px;font-family:"Caveat",cursive;font-size:23px;color:var(--ink2);line-height:1.1}
 .tape{position:absolute;width:118px;height:34px;background:rgba(236,226,190,.78);box-shadow:0 1px 3px rgba(0,0,0,.12);clip-path:polygon(3% 0,97% 4%,100% 30%,97% 55%,100% 80%,96% 100%,4% 96%,0 70%,3% 45%,0 20%);z-index:2}
@@ -226,6 +226,17 @@ body.intro{overflow:hidden}
  .cover .pg{min-height:0}
  .top{padding:14px 18px}
 }
+
+.ph .im{cursor:zoom-in;position:relative}
+.ph .im::after{content:"";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(20,18,14,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transition:opacity .3s}
+.ph:hover .im::after{opacity:1}
+@media (hover:none){.ph .im::after{opacity:.85}}
+#lb{position:fixed;inset:0;z-index:200;background:rgba(14,12,9,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:4vh 4vw;cursor:zoom-out;opacity:0;transition:opacity .3s}
+#lb.on{display:flex}#lb.vis{opacity:1}
+#lb img{width:auto!important;height:auto!important;max-width:100%;max-height:82vh;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#fff;padding:10px;transform:scale(.96);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#lb.vis img{transform:none}
+#lb p{margin-top:16px;color:#efe6d0;font-family:"Caveat",cursive;font-size:28px;text-align:center}
+#lb button{position:absolute;top:18px;right:22px;background:none;border:0;color:#efe6d0;font-size:42px;line-height:1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -474,7 +485,7 @@ const DECO={
  patrimoine:`<svg class="deco dband" viewBox="0 0 600 130" preserveAspectRatio="xMidYMax meet"><use href="#s-tour" x="0" y="0" width="600" height="130"/></svg>`};
 const SIDE={faune:['s-sapin','s-fougere'],flore:['s-fleur','s-clochette'],champi:['s-fougere','s-champi'],eau:['s-fougere','s-sapin'],volcan:['s-herbes','s-sapin'],ciel:['s-sapin','s-herbes'],patrimoine:['s-fougere','s-sapin']};
 const sideSvg=(id,cls)=>`<svg class="deco side ${cls}" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid meet"><use href="#${id}" x="0" y="0" width="90" height="160"/></svg>`;
-const STK={'Cascade du Queureuilh':['st-ticket.webp','right',190],'Cascade du Rossignolet':['st-feuille.webp','left',70],'La Grande Cascade':['st-ticket.webp','left',190],'Le lac Pavin':['st-lacs.webp','right',120],'Le lac de Guéry':['st-lacs.webp','left',120],'Le lac de Servière':['st-feuille.webp','right',70],'Le puy de Sancy':['st-1885.webp','right',190],'Le puy de Dôme':['st-puys.webp','left',130],'Le puy de Pariou':['st-puys.webp','right',130],'La mer de nuages':['st-nuages.webp','right',200],'Le chamois':['st-puys.webp','right',120],'La pensée des montagnes':['st-feuille.webp','right',70],'L\'anémone des bois':['st-feuille.webp','left',70],'Le château d\'Alleuze':['st-feuille.webp','right',70]};
+const STK={'Cascade du Queureuilh':['st-ticket.webp','right',190],'Cascade du Rossignolet':['st-feuille.webp','left',70],'La Grande Cascade':['st-ticket.webp','left',190],'Le lac Pavin':['st-lacs.webp','right',120],'Le lac de Guéry':['st-lacs.webp','left',120],'Le lac de Servière':['st-feuille.webp','right',70],'Le puy de Sancy':['st-1885.webp','right',190],'Le puy de Dôme':['st-puys.webp','left',130],'Le puy de Pariou':['st-puys.webp','right',130],'La mer de nuages':['st-nuages.webp','right',200],'Le chamois':['st-nuages.webp','right',120],'La pensée des montagnes':['st-feuille.webp','right',70],'L\'anémone des bois':['st-feuille.webp','left',70],'Le château d\'Alleuze':['st-feuille.webp','right',70]};
 const ARROW=`<svg viewBox="0 0 40 40"><path d="M6 36 C10 22 18 12 30 8 M30 8 l-10 0 M30 8 l-3 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 const NOTE={'Le chamois':'pense-bête : jumelles, et rester sous le vent','Qui est passé par là ?':'la prochaine fois, poser un gant à côté pour l\'échelle !','La vache Salers':'refermer les barrières derrière moi','La pensée des montagnes':'revenir fin juin, chercher les jaunes','La jonquille sauvage':'on admire… on ne cueille pas !','L\'anémone des bois':'fleurit avant que les arbres aient leurs feuilles','Le silène dioïque':'compter : 5 pétales, pas 10 !','Le silène enflé':'essayer de faire claquer le calice','Le myosotis des bois':'mode macro, mise au point sur le cœur','Le salsifis des prés':'passer AVANT midi !','La knautie des champs':'attendre les papillons','L\'amanite tue-mouches':'<b>ne pas toucher</b>, juste photographier','Cascade du Queureuilh':'trépied + pose longue','Cascade du Rossignolet':'boucle d\'une heure avec le Queureuilh','La Grande Cascade':'chaussures qui accrochent, ça glisse','La cascade de Pérouse':'ensuite, monter jusqu\'à la Biche','Le lac Pavin':'début novembre = hêtres orange','Le lac de Servière':'vu du drone : un œil dans les sapins','Le lac de Guéry':'se garer au col, pas le long du lac','Le puy de Pariou':'monter par le sentier nord','Le puy de Clierzou':'cadrer le puy de Dôme depuis la grotte','Le puy de Dôme':'au lever, le sommet s\'allume en premier','Le puy de Sancy':'vérifier la mer de nuages la veille','Le puy de l\'Angle':'crampons + coupe-vent en hiver','La mer de nuages':'vallée dans le brouillard ? on monte !','Le château d\'Alleuze':'revenir au coucher du soleil','Le temple de Mercure':'monter tôt, lumière rasante','Montpeyroux':'grimper au sommet du donjon'};
 const ROT=[-2.2,1.8,-1.4,2.4,-1.8,1.2];
@@ -566,7 +577,7 @@ function turn(d){const k=pos+d;if(busy||k<0||k>=list.length)return;
 document.getElementById('prev').onclick=()=>turn(-1);document.getElementById('next').onclick=()=>turn(1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
 let tx=0,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
-stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dy)<70)turn(dx<0?1:-1)},{passive:true});
+stage.addEventListener('touchend',e=>{if(window.__lbOpen)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dy)<70)turn(dx<0?1:-1)},{passive:true});
 const cats=['tout',...Object.keys(LAB)];const tabs=document.getElementById('tabs');
 cats.forEach(c=>{const n=c==='tout'?E.length:E.filter(e=>e.c===c).length;
  const b=document.createElement('button');b.className='tab'+(c==='tout'?' on':'');b.innerHTML=(c==='tout'?'Tout le carnet':LAB[c])+`<i>${n}</i>`;
@@ -600,6 +611,18 @@ document.getElementById('months').innerHTML=M.map((m,i)=>`<div class="mo${i===no
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo agrandie"><button aria-label="Fermer">×</button><img alt=""><p></p></div>
+<script>
+(function(){const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('p');
+function open(img){const f=img.closest('figure');const c=f&&f.querySelector('figcaption');const h=img.closest('.spread')&&img.closest('.spread').querySelector('h2');
+ im.src=img.currentSrc||img.src;im.alt=img.alt||'';cap.textContent=[h?h.textContent:'',c?c.textContent:''].filter(Boolean).join(' · ');
+ lb.classList.add('on');requestAnimationFrame(()=>lb.classList.add('vis'));window.__lbOpen=true}
+function close(){lb.classList.remove('vis');setTimeout(()=>lb.classList.remove('on'),300);window.__lbOpen=false}
+document.addEventListener('click',e=>{const img=e.target.closest('.ph .im');if(img&&!e.target.closest('#lb')&&!e.target.closest('.flipov')){e.stopPropagation();e.preventDefault();open(img.querySelector('img'))}},true);
+lb.addEventListener('click',close);
+addEventListener('keydown',e=>{if(!window.__lbOpen)return;if(e.key==='Escape')close();e.stopImmediatePropagation()},true);
+})();
 </script>
 </body>
 </html>
