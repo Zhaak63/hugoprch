@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Carnet de terrain (bêta) · Hugoprch</title>
+<meta name="description" content="Le carnet de terrain d'Hugoprch : animaux, fleurs, cascades, lacs et volcans croisés en randonnée en Auvergne, avec photos, anecdotes et conseils d'observation.">
+
+<meta property="og:title" content="Carnet de terrain — Auvergne">
+<meta property="og:description" content="Animaux, fleurs, cascades et volcans croisés en rando en Auvergne.">
+<meta property="og:image" content="https://www.hugoprch.fr/img/og.jpg">
+<meta name="theme-color" content="#1a1813">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#1a1813;--paper:#f4eddc;--paper2:#efe6d1;--ink:#2b2620;--ink2:#5a5145;--pencil:#7b7062;--red:#a8432f;--accent:#d9c7a3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--desk);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background:radial-gradient(ellipse at 20% 0%,rgba(217,199,163,.10),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(217,199,163,.06),transparent 50%)}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.hand{font-family:"Caveat",cursive}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;color:#ecebe6;background:linear-gradient(180deg,rgba(26,24,19,.96),rgba(26,24,19,.82));backdrop-filter:blur(6px)}
+.logo{font-weight:600;letter-spacing:-.02em;font-size:18px;text-decoration:none}
+.logo sup{font-size:10px;font-weight:400}
+.top nav{display:flex;gap:24px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.top nav a{text-decoration:none;opacity:.8}.top nav a:hover{opacity:1}
+
+/* paper */
+.paper{position:relative;background-color:var(--paper);
+ background-image:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 62%,rgba(125,88,40,.13) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.35),rgba(0,0,0,0) 70%),radial-gradient(ellipse at 100% 100%,rgba(120,90,40,.12),transparent 50%);}
+.book{position:relative;max-width:1240px;margin:0 auto;padding:0 24px}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:56px 0;border-radius:6px}
+.spread{box-shadow:0 30px 60px -18px rgba(0,0,0,.75),0 3px 0 #ddd3bc,0 6px 0 #cfc3a8,0 9px 0 #c2b597}
+.spread>.pg{position:relative;padding:56px 54px 60px;min-height:640px}
+.spread .pg.L{border-radius:6px 0 0 6px}
+.spread .pg.R{border-radius:0 6px 6px 0}
+.spread .pg.L::after{content:"";position:absolute;top:0;bottom:0;right:0;width:60px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(70,50,20,.16) 85%,rgba(40,28,10,.28));pointer-events:none}
+.spread .pg.R::before{content:"";position:absolute;top:0;bottom:0;left:0;width:46px;background:linear-gradient(270deg,rgba(0,0,0,0),rgba(70,50,20,.12) 80%,rgba(40,28,10,.24));pointer-events:none}
+.lines{background-image:repeating-linear-gradient(180deg,transparent 0 33px,rgba(70,90,120,.13) 33px 34px)}
+.pnum{position:absolute;bottom:22px;font-family:"Caveat",cursive;font-size:22px;color:var(--pencil)}
+.pg.L .pnum{left:34px}.pg.R .pnum{right:34px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px) rotate(-.6deg);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* cover */
+.cover{margin-top:40px}
+.cover .pg{min-height:800px}
+.cover h1{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(64px,8vw,112px);line-height:.9;color:var(--ink);transform:rotate(-2deg);margin-top:30px}
+.cover h1 small{display:block;font-size:.42em;font-weight:600;color:var(--red);margin-top:12px;transform:rotate(1deg)}
+.cover .intro{font-size:17px;color:var(--ink2);max-width:430px;margin-top:34px}
+.cover .intro b{color:var(--ink);font-weight:600}
+.stamp{position:absolute;right:34px;top:30px;width:130px;height:130px;z-index:3;border:3px solid var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--red);transform:rotate(12deg);opacity:.85;font-family:"Caveat",cursive;line-height:1}
+.stamp::before{content:"";position:absolute;inset:7px;border:1.5px dashed var(--red);border-radius:50%}
+.stamp b{display:block;font-size:50px;font-weight:700}
+.stamp span{font-size:20px}
+.legend{margin-top:40px;display:grid;grid-template-columns:repeat(4,auto);gap:14px 26px;justify-content:start;font-family:"Caveat",cursive;font-size:24px;color:var(--ink2)}
+.legend div{display:flex;align-items:center;gap:8px}
+.legend svg{width:30px;height:30px}
+
+/* taped photos */
+.ph{position:relative;background:#fff;padding:12px 12px 10px;box-shadow:0 14px 28px -10px rgba(40,28,10,.45),0 1px 2px rgba(0,0,0,.2);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.ph:hover{transform:rotate(0deg) scale(1.025)!important;box-shadow:0 26px 40px -12px rgba(40,28,10,.5)}
+.ph .im{overflow:hidden;background:#ddd}
+.ph figcaption{margin-top:8px;padding:0 2px;font-family:"Caveat",cursive;font-size:23px;color:var(--ink2);line-height:1.1}
+.tape{position:absolute;width:118px;height:34px;background:rgba(236,226,190,.78);box-shadow:0 1px 3px rgba(0,0,0,.12);clip-path:polygon(3% 0,97% 4%,100% 30%,97% 55%,100% 80%,96% 100%,4% 96%,0 70%,3% 45%,0 20%);z-index:2}
+.tape.t1{top:-16px;left:50%;transform:translateX(-50%) rotate(-3deg)}
+.tape.t2{top:-12px;left:-30px;transform:rotate(-38deg)}
+.tape.t3{top:-12px;right:-30px;transform:rotate(36deg)}
+
+.wash{position:absolute;pointer-events:none;z-index:0}
+
+/* entry */
+.cat{font-family:"Caveat",cursive;font-size:26px;color:var(--red);display:flex;align-items:center;gap:10px}
+.cat svg{width:34px;height:34px}
+.entry h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(44px,4.6vw,64px);line-height:1;letter-spacing:-.01em;margin-top:10px}
+.latin{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;color:var(--ink2);margin-top:6px}
+.underline{display:block;width:220px;height:14px;margin-top:6px}
+.facts{margin-top:26px;display:grid;gap:14px}
+.fact{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;font-size:15.5px;color:var(--ink)}
+.fact dt{font-family:"Caveat",cursive;font-size:24px;color:var(--pencil);line-height:1}
+.know{position:relative;margin-top:30px;padding:22px 24px 20px;background:#f7e7a6;color:#3a3121;transform:rotate(-1.3deg);box-shadow:0 10px 20px -10px rgba(60,45,10,.45);max-width:470px}
+.know::before{content:"";position:absolute;top:-10px;left:40%;width:90px;height:24px;background:rgba(255,255,255,.55);transform:rotate(3deg)}
+.know h4{font-family:"Caveat",cursive;font-size:28px;font-weight:700;line-height:1;margin-bottom:6px}
+.know p{font-size:15px}
+.tip{margin-top:22px;font-family:"Caveat",cursive;font-size:24px;color:var(--ink2);line-height:1.15;display:flex;gap:10px;max-width:470px}
+.tip svg{flex:none;width:34px;height:34px;margin-top:2px}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-family:"Caveat",cursive;font-size:26px;color:var(--red);text-decoration:none;border-bottom:2px solid rgba(168,67,47,.35);padding-bottom:1px}
+.go:hover{border-color:var(--red)}
+.doodle{position:absolute;opacity:.85;pointer-events:none}
+.note{position:absolute;font-family:"Caveat",cursive;font-size:24px;color:var(--ink2);line-height:1.1}
+.note svg{position:absolute}
+
+/* tabs */
+.tabs{position:sticky;top:58px;z-index:30;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;padding:14px 10px 10px;background:linear-gradient(180deg,rgba(26,24,19,.94),rgba(26,24,19,0))}
+.tab{font-family:"Caveat",cursive;font-size:23px;line-height:1;padding:9px 16px 7px;border-radius:10px 10px 4px 4px;border:0;cursor:pointer;color:var(--ink);background:var(--paper2);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);transition:transform .25s,background .25s;transform:translateY(4px)}
+.tab:hover{transform:translateY(0)}
+.tab.on{background:var(--paper);transform:translateY(0);box-shadow:inset 0 -3px 0 var(--red)}
+.tab i{font-style:normal;font-size:17px;color:var(--pencil);margin-left:4px}
+.hide{display:none!important}
+
+/* calendar */
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 22px;margin-top:26px}
+.mo{position:relative;padding:12px 12px 10px;border:1.5px solid rgba(43,38,32,.22);border-radius:3px 9px 4px 8px}
+.mo h5{font-family:"Caveat",cursive;font-size:27px;line-height:1;font-weight:700}
+.mo p{font-size:13.5px;color:var(--ink2);margin-top:4px;line-height:1.35}
+.mo.now{border-color:var(--red);background:rgba(168,67,47,.06)}
+.mo.now::after{content:"ce mois-ci !";position:absolute;top:-16px;right:-8px;font-family:"Caveat",cursive;font-size:21px;color:var(--red);transform:rotate(8deg);background:var(--paper);padding:0 6px}
+
+.end{text-align:center;color:#cfc8b6;padding:40px 20px 90px;font-family:"Caveat",cursive;font-size:30px}
+.end a{color:var(--accent)}
+
+/* intro : carnet qui s'ouvre */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#25221b,#13110d 75%);transition:opacity .7s ease;overflow:hidden}
+#intro.gone{opacity:0;pointer-events:none}
+.ibook{position:relative;width:min(46vw,420px);aspect-ratio:3/4;perspective:2200px;transition:transform 1.5s cubic-bezier(.65,.05,.3,1)}
+#intro.open .ibook{transform:translateX(50%)}
+.ipage{position:absolute;inset:0;border-radius:3px 8px 8px 3px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 18px 0 30px -18px rgba(60,40,10,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.ipage .t{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:.95;color:var(--ink);transform:rotate(-2deg)}
+.ipage .s{font-family:"Caveat",cursive;font-size:clamp(18px,3vw,24px);color:var(--red);margin-top:10px}
+.icover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.65,.05,.3,1)}
+#intro.open .icover{transform:rotateY(-178deg)}
+.icover>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px 10px 10px 3px}
+.front{background-color:#3b4a36;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.10),transparent 60%),linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 8%,rgba(0,0,0,0) 92%,rgba(0,0,0,.25));box-shadow:0 34px 60px -18px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.05),inset 0 0 40px rgba(0,0,0,.35)}
+.front::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.25);box-shadow:1px 0 0 rgba(255,255,255,.06)}
+.band{position:absolute;top:-2px;bottom:-2px;right:12%;width:14px;background:linear-gradient(90deg,#1b1a16,#33302a 50%,#1b1a16);box-shadow:2px 0 6px rgba(0,0,0,.4)}
+.label{position:absolute;left:14%;right:24%;top:20%;padding:20px 16px 16px;background:var(--paper);box-shadow:0 6px 14px -6px rgba(0,0,0,.6);transform:rotate(-1.5deg);text-align:center}
+.label::after{content:"";position:absolute;inset:6px;border:1.5px solid rgba(43,38,32,.25)}
+.label b{display:block;font-family:"Caveat",cursive;font-weight:700;font-size:clamp(28px,5vw,44px);line-height:.95;color:var(--ink)}
+.label span{display:block;font-family:"Caveat",cursive;font-size:clamp(16px,2.6vw,22px);color:var(--red);margin-top:6px}
+.emb{position:absolute;left:14%;right:24%;bottom:14%;color:rgba(236,226,200,.35)}
+.back{transform:rotateY(180deg);background:var(--paper2);box-shadow:inset -18px 0 30px -18px rgba(60,40,10,.35)}
+#tap{position:absolute;left:0;right:0;bottom:calc(50% - min(46vw,420px)*0.75 - 64px);text-align:center;font-family:"Caveat",cursive;font-size:24px;color:#cfc8b6;opacity:0;transition:opacity .8s}
+#intro.hint #tap{opacity:.8;animation:tapb 1.6s ease-in-out infinite}
+@keyframes tapb{50%{transform:translateY(-4px)}}
+#skip{position:absolute;right:24px;bottom:22px;font-family:"Caveat",cursive;font-size:24px;color:#cfc8b6;background:none;border:0;cursor:pointer;opacity:.75}
+#skip:hover{opacity:1}
+body.intro{overflow:hidden}
+
+/* feuilletage */
+#stage{position:relative;perspective:2600px;margin:26px 0 10px}
+#stage>.spread{display:none;margin:0}
+#stage>.spread.cur{display:grid}
+.flipov{position:absolute;left:0;right:0;top:0;z-index:20;pointer-events:none}
+.flipov .half,.flipov .leaf{position:absolute;top:0;bottom:0;width:50%}
+.flipov .half{overflow:hidden}
+.flipov .leaf{transform-style:preserve-3d;transition:transform .95s cubic-bezier(.45,.05,.2,1)}
+.flipov .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flipov .face.bk{transform:rotateY(180deg)}
+.flipov .wrap{display:block!important;height:100%;margin:0!important;box-shadow:none!important;animation:none!important;transform:none!important}
+.flipov .pg{height:100%;min-height:0!important}
+.flipov .shade{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .95s ease}
+.leaf.go .shade.s1{opacity:.35}
+.nav{position:sticky;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:center;gap:22px;margin:6px 0 30px;font-family:"Caveat",cursive;color:#cfc8b6}
+.nav button{font-family:"Caveat",cursive;font-size:26px;color:var(--ink);background:var(--paper);border:0;border-radius:24px;padding:8px 22px 6px;cursor:pointer;box-shadow:0 6px 14px -6px rgba(0,0,0,.6);min-height:44px}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav span{font-size:24px;min-width:90px;text-align:center;background:rgba(26,24,19,.75);border-radius:14px;padding:2px 10px}
+.corner{position:absolute;bottom:0;width:70px;height:70px;cursor:pointer;z-index:4}
+.corner.nx{right:0;background:linear-gradient(135deg,transparent 50%,rgba(60,45,20,.12) 50%,rgba(239,230,209,1) 62%,#e4d9bf 100%);border-radius:0 0 6px 0;box-shadow:-3px -3px 8px -4px rgba(0,0,0,.25)}
+.corner.pv{left:0;background:linear-gradient(225deg,transparent 50%,rgba(60,45,20,.12) 50%,rgba(239,230,209,1) 62%,#e4d9bf 100%);border-radius:0 0 0 6px;box-shadow:3px -3px 8px -4px rgba(0,0,0,.25)}
+.corner:hover{width:84px;height:84px}
+.corner{transition:width .25s,height .25s}
+@keyframes turnin{from{transform:rotateY(-70deg);opacity:.2}to{transform:none;opacity:1}}
+@keyframes turnback{from{transform:rotateY(70deg);opacity:.2}to{transform:none;opacity:1}}
+#stage>.spread.tin{animation:turnin .6s cubic-bezier(.3,.1,.2,1);transform-origin:left center}
+#stage>.spread.tback{animation:turnback .6s cubic-bezier(.3,.1,.2,1);transform-origin:right center}
+
+.deco{position:absolute;pointer-events:none;color:#7b7062;opacity:.5;z-index:0}
+.deco.dband{left:4%;right:4%;bottom:30px;height:150px;width:92%;opacity:.6}
+.deco.side{top:34%;width:clamp(40px,5.5vw,78px);height:clamp(90px,12vw,170px);opacity:.55}
+.deco.sl{left:2.5%;transform:rotate(-6deg)}.deco.sr{right:2.5%;transform:rotate(7deg)}
+.hnote{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:center;gap:8px;margin:18px auto 0;max-width:82%;font-family:"Caveat",cursive;font-size:26px;line-height:1.1;color:#2f4f86;transform:rotate(-2.5deg);text-align:left}
+.hnote svg{flex:none;width:40px;height:40px;margin-top:-10px;color:#2f4f86}
+.hnote b{font-weight:700}
+
+/* fonds : carte topo + bande dessinée + stickers + usure */
+.bgtopo,.bgband,.cafe{position:absolute;pointer-events:none;z-index:0}
+.bgtopo{inset:0;background-size:100% 100%;opacity:.42}
+.bgband{left:0;right:0;bottom:0;height:62%;background-size:100% auto;background-position:center bottom;background-repeat:no-repeat;opacity:.75}
+.cafe{width:190px;height:190px;background:url(img/carnet/cafe.webp) center/contain no-repeat;opacity:.8}
+.stk{position:absolute;z-index:3;pointer-events:none;height:auto!important;object-fit:contain!important}
+/* objets posés sur le bureau */
+.desk{position:absolute;z-index:6;pointer-events:none}
+.desk svg{display:block;width:100%;height:auto;overflow:visible}
+#dCompass{width:190px}
+#dCompass .needle{transform-origin:100px 100px;animation:needle 5s ease-in-out infinite}
+@keyframes needle{0%,100%{transform:rotate(-14deg)}35%{transform:rotate(9deg)}65%{transform:rotate(-4deg)}}
+#dPencil{width:420px}#dPen{width:300px}
+#dLeaf{width:150px}#dLeaf svg{animation:leaf 7s ease-in-out infinite;transform-origin:70% 90%}
+@keyframes leaf{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(3deg) translateY(-3px)}}
+.desk{opacity:0;transition:opacity .7s ease,translate .9s cubic-bezier(.3,.1,.2,1)}
+.desk.on{opacity:1}
+.desk.nudge{translate:-22px 8px}
+@media (max-width:1100px){.desk{display:none}}
+@media (prefers-reduced-motion:reduce){#dCompass .needle,#dLeaf svg{animation:none}}
+
+@media (max-width:900px){
+ .spread{grid-template-columns:1fr;margin:34px 0}
+ .spread>.pg{padding:40px 26px 54px;min-height:0}
+ .spread .pg.L{border-radius:6px 6px 0 0}
+ .spread .pg.R{border-radius:0 0 6px 6px}
+ .spread .pg.L::after{top:auto;left:0;width:auto;height:30px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(70,50,20,.14))}
+ .spread .pg.R::before{display:none}
+ .stamp{width:110px;height:110px;right:20px;top:24px}.stamp b{font-size:40px}.stamp span{font-size:16px}
+ .fact{grid-template-columns:1fr;gap:0}
+ .months{grid-template-columns:repeat(2,1fr)}
+ .top nav{display:none}
+ .doodle.dsk{display:none}
+ .deco.side{display:none}
+ .corner.pv{display:none}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+ .tab{flex:none}
+ .nav{gap:10px}.nav button{padding:8px 16px 6px;font-size:23px}
+ .legend{grid-template-columns:repeat(2,auto);font-size:22px}
+ .spread>.pg{overflow:hidden}
+ .spread>.pg.photo{order:-1}
+ .cover .ph{width:82%!important;margin:50px auto 0!important}
+ .cover .note{position:static;margin-top:28px}
+ .cover .pg{min-height:0}
+ .top{padding:14px 18px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+  <filter id="water" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="46"/><feGaussianBlur stdDeviation="3"/></filter>
+  <!-- icons, stroke = currentColor -->
+  <symbol id="i-faune" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 9c-3 5-3 12 0 17 2 3 5 3 6 0 1-5 0-12-2-16-1-2-3-3-4-1z"/><path d="M27 9c3 5 3 12 0 17-2 3-5 3-6 0-1-5 0-12 2-16 1-2 3-3 4-1z"/><path d="M14 31c2 2 4 2 5 0M21 31c1 2 3 2 5 0"/></g></symbol>
+  <symbol id="i-flore" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20c-4-6-10-6-10-1s6 4 10 1zM20 20c4-6 10-6 10-1s-6 4-10 1zM20 20c-6 2-8 8-4 10s5-5 4-10zM20 20c6 2 8 8 4 10s-5-5-4-10zM20 20c-2-5 0-11 0-11s2 6 0 11z"/><circle cx="20" cy="20" r="1.8"/><path d="M20 30v8"/></g></symbol>
+  <symbol id="i-eau" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 8h24"/><path d="M12 9c0 8-1 14 1 22M18 9c0 9 1 15-1 23M24 9c0 8 2 15 0 22M29 9c0 7 0 12 1 18"/><path d="M5 34c4-2 7 2 11 0s7 2 11 0 6 2 9 0"/></g></symbol>
+  <symbol id="i-volcan" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 34l11-16c1-2 3-3 4-1h4c1-2 3-1 4 1l11 16z"/><path d="M18 17c-2-3 0-6 2-6s3-3 6-2M22 12c1-3 4-4 6-2"/><path d="M10 28l3-2M27 26l3 3"/></g></symbol>
+  <symbol id="i-ciel" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="13" r="5"/><path d="M26 3v2M35 13h2M33 6l1.5-1.5M19 6l-1.5-1.5"/><path d="M8 28c-3 0-4-4-1-5 0-4 5-5 7-2 2-3 7-2 7 2 3 0 4 5 0 5z"/><path d="M4 34c6-2 10 2 16 0s10 2 16 0"/></g></symbol>
+  <symbol id="i-patrimoine" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 35V14h4v3h3v-3h4v3h3v-3h4v21z"/><path d="M9 14l-1-4h4l1 4M27 14l1-4h-4l-1 4"/><path d="M17 35v-6a3 3 0 0 1 6 0v6"/><path d="M4 35h32"/></g></symbol>
+  <symbol id="i-champi" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-8 7-13 15-13s15 5 15 13z"/><path d="M15 20v10c0 3 10 3 10 0V20"/><circle cx="13" cy="14" r="1.4"/><circle cx="21" cy="11" r="1.4"/><circle cx="27" cy="16" r="1.4"/><path d="M8 35h24"/></g></symbol>
+
+  <!-- croquis de fond -->
+  <symbol id="s-puys" viewBox="0 0 600 130"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 120 C40 120 60 72 92 70 C122 68 132 118 160 117 C186 116 198 52 238 48 C280 44 292 112 322 114 C346 116 356 84 382 82 C408 80 418 116 444 118 C470 120 480 96 504 94 C528 92 540 118 600 120"/><path d="M226 52 q12 9 25 0" /><path d="M370 84 q10 7 22 0"/><path d="M60 100 l8 -6 M110 98 l6 -5 M200 92 l10 -8 M300 98 l8 -7 M420 104 l7 -5 M520 108 l8 -6" stroke-width="1"/><path d="M0 126 C150 122 300 128 600 125" stroke-width="1" stroke-dasharray="2 7"/></g></symbol>
+  <symbol id="s-sapin" viewBox="0 0 60 110"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M30 4 L14 34 H23 L9 60 H21 L5 88 H55 L39 60 H51 L37 34 H46 Z"/><path d="M30 88 V106"/><path d="M30 20 l-6 10 M30 44 l-8 12 M30 68 l-10 14" stroke-width="1"/></g></symbol>
+  <symbol id="s-fleur" viewBox="0 0 90 160"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M45 158 C44 120 50 90 44 52"/><path d="M45 120 C30 112 22 98 24 86 C36 92 44 104 45 120 Z"/><path d="M46 100 C60 94 70 80 70 68 C58 72 48 84 46 100 Z"/><g transform="translate(44 36)"><path d="M0 0 C-14 -6 -18 -20 -6 -24 C2 -26 4 -14 0 0 Z"/><path d="M0 0 C14 -6 18 -20 6 -24 C-2 -26 -4 -14 0 0 Z"/><path d="M0 0 C-18 2 -24 14 -14 20 C-6 24 -2 12 0 0 Z"/><path d="M0 0 C18 2 24 14 14 20 C6 24 2 12 0 0 Z"/><path d="M0 0 C-4 12 -2 24 0 26 C2 24 4 12 0 0 Z"/><circle r="2.5"/></g></g></symbol>
+  <symbol id="s-clochette" viewBox="0 0 80 160"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 158 C38 110 46 70 30 30"/><path d="M30 30 C18 34 12 50 16 62 L22 58 L26 64 L32 58 L38 62 C44 48 40 32 30 30 Z"/><path d="M41 96 C54 84 66 84 72 90 C62 100 50 100 41 96 Z"/><path d="M40 128 C26 120 16 120 10 126 C20 134 32 134 40 128 Z"/></g></symbol>
+  <symbol id="s-fougere" viewBox="0 0 70 170"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M35 168 C34 120 40 60 30 6"/><path d="M33 150 l-22 -8 M35 150 l20 -10 M33 132 l-20 -9 M35 130 l20 -12 M33 112 l-18 -9 M35 110 l18 -12 M32 92 l-15 -8 M34 90 l16 -11 M31 72 l-12 -7 M33 70 l13 -10 M30 52 l-9 -6 M32 50 l10 -8 M30 34 l-6 -5 M31 32 l7 -6"/></g></symbol>
+  <symbol id="s-vagues" viewBox="0 0 600 60"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 14 c20 -10 40 10 60 0 s40 10 60 0 s40 10 60 0 s40 10 60 0"/><path d="M160 34 c20 -10 40 10 60 0 s40 10 60 0 s40 10 60 0 s40 10 60 0"/><path d="M60 52 c20 -10 40 10 60 0 s40 10 60 0"/><path d="M380 50 c20 -10 40 10 60 0 s40 10 60 0 s40 10 60 0"/></g></symbol>
+  <symbol id="s-nuages" viewBox="0 0 600 120"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 90 c-20 0 -24 -26 -4 -30 c0 -22 30 -28 40 -10 c10 -18 40 -12 40 10 c22 2 22 30 0 30 z"/><path d="M380 70 c-16 0 -20 -20 -3 -24 c0 -18 24 -22 32 -8 c8 -14 32 -10 32 8 c18 2 18 24 0 24 z"/><path d="M220 30 l10 8 l10 -8 M250 18 l8 6 l8 -6 M500 28 l9 7 l9 -7"/><path d="M0 112 C150 106 300 116 600 110" stroke-dasharray="2 7" stroke-width="1"/></g></symbol>
+  <symbol id="s-tour" viewBox="0 0 600 130"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 124 C80 120 130 96 200 92 C240 90 250 70 280 66 C320 62 330 90 380 94 C450 98 520 118 600 122"/><path d="M262 68 V30 h8 v6 h6 v-6 h8 v6 h6 v-6 h8 V70"/><path d="M276 70 v-12 a6 6 0 0 1 12 0 v12"/><path d="M90 116 l6 -12 l6 12 M110 114 l5 -10 l5 10 M470 116 l6 -12 l6 12" stroke-width="1.2"/><path d="M0 128 C200 124 400 130 600 127" stroke-dasharray="2 7" stroke-width="1"/></g></symbol>
+  <symbol id="s-champi" viewBox="0 0 120 90"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 46 c0 -18 14 -28 30 -28 s30 10 30 28 z"/><path d="M34 46 v28 c0 6 20 6 20 0 V46"/><circle cx="32" cy="34" r="2"/><circle cx="48" cy="28" r="2"/><circle cx="60" cy="38" r="2"/><path d="M82 64 c0 -8 6 -14 14 -14 s14 6 14 14 z"/><path d="M92 64 v14 M100 64 v14"/><path d="M4 82 C40 78 80 86 116 80"/></g></symbol>
+  <symbol id="s-herbes" viewBox="0 0 120 60"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M10 58 C12 40 8 26 2 16 M18 58 C20 36 26 22 34 12 M26 58 C26 44 22 34 16 28 M60 58 C62 40 58 24 52 14 M68 58 C70 40 76 28 84 20 M100 58 C100 44 106 32 114 26 M92 58 C92 46 88 38 82 32"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 36s-10-11-10-18a10 10 0 0 1 20 0c0 7-10 18-10 18z"/><circle cx="20" cy="18" r="3.5"/></g></symbol>
+  <symbol id="i-eye" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20s6-10 16-10 16 10 16 10-6 10-16 10S4 20 4 20z"/><circle cx="20" cy="20" r="4.5"/></g></symbol>
+ </defs>
+</svg>
+
+
+<div id="intro" aria-hidden="true">
+ <div class="ibook">
+  <div class="ipage paper"><div class="t">Carnet<br>de terrain</div><div class="s">Ce que l'on croise en Auvergne</div></div>
+  <div class="icover">
+   <div class="front"><span class="band"></span><div class="label"><b>Carnet<br>de terrain</b><span>Auvergne · 2026</span></div>
+    <svg class="emb" viewBox="0 0 440 150"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 132 L52 92 L70 104 L118 52 L140 70 L156 58 L208 20 L236 46 L252 38 L300 86 L332 70 L380 112 L440 128"/></g></svg></div>
+   <div class="back paper" style="display:flex;align-items:center;justify-content:center;text-align:center"><div style="font-family:Caveat,cursive;color:var(--ink2);font-size:clamp(18px,2.6vw,26px);line-height:1.2;transform:rotate(-3deg)">Ce carnet appartient à<br><b style="font-size:1.5em;color:var(--ink)">Hugo</b><br><span style="font-size:.8em;color:var(--pencil)">si tu le trouves, va marcher&nbsp;!</span></div></div>
+  </div>
+ </div>
+ <div id="tap">touche le carnet pour entrer</div>
+ <button id="skip" type="button">passer →</button>
+</div>
+
+<header class="top">
+ <a class="logo" href="index.html">Hugoprch<sup>®</sup></a>
+ <nav><a href="index.html#travaux">Travaux</a><a href="carte.html">Carte</a><a href="carnet-beta.html" style="opacity:1">Carnet</a><a href="index.html#contact">Contact</a></nav>
+</header>
+
+<main class="book">
+ <div class="desk" id="dCompass"><svg viewBox="0 0 200 200"><defs><radialGradient id="brass" cx="35%" cy="30%"><stop offset="0" stop-color="#f1d58e"/><stop offset=".55" stop-color="#c39a4b"/><stop offset="1" stop-color="#7d5b24"/></radialGradient><radialGradient id="dial" cx="45%" cy="40%"><stop offset="0" stop-color="#fbf6e8"/><stop offset="1" stop-color="#e6dcc2"/></radialGradient></defs>
+  <ellipse cx="108" cy="112" rx="96" ry="94" fill="rgba(0,0,0,.45)" filter="blur(6px)"/><circle cx="100" cy="100" r="96" fill="url(#brass)"/><circle cx="100" cy="100" r="84" fill="#5d4319"/><circle cx="100" cy="100" r="80" fill="url(#dial)"/>
+  <g stroke="#5a4a36" stroke-linecap="round">${''}</g><g id="ticks"></g>
+  <g font-family="Instrument Serif,serif" font-size="20" fill="#3a2f22" text-anchor="middle"><text x="100" y="40">N</text><text x="164" y="107">E</text><text x="100" y="174">S</text><text x="36" y="107">O</text></g>
+  <g class="needle"><path d="M100 34 L108 100 L100 106 L92 100 Z" fill="#b23a2a"/><path d="M100 166 L108 100 L100 94 L92 100 Z" fill="#e9e2d0" stroke="#8a7a60" stroke-width="1"/><circle cx="100" cy="100" r="6" fill="#c39a4b" stroke="#5d4319" stroke-width="2"/></g>
+  <ellipse cx="78" cy="66" rx="40" ry="18" fill="rgba(255,255,255,.28)" transform="rotate(-30 78 66)"/><circle cx="100" cy="4" r="10" fill="url(#brass)" stroke="#7d5b24" stroke-width="2"/></svg></div>
+ <div class="desk" id="dPencil"><svg viewBox="0 0 420 40"><ellipse cx="220" cy="32" rx="190" ry="6" fill="rgba(0,0,0,.35)" filter="blur(4px)"/>
+  <path d="M60 8 H360 V30 H60 Z" fill="#e8b83a"/><path d="M60 8 H360 V14 H60 Z" fill="#f4d470"/><path d="M60 24 H360 V30 H60 Z" fill="#c39328"/>
+  <path d="M60 8 L8 19 L60 30 Z" fill="#ecd1a4"/><path d="M60 8 L8 19 L60 14 Z" fill="#f5e2c0"/><path d="M22 16 L8 19 L22 22 Z" fill="#2f2f2f"/>
+  <path d="M60 8 q-6 5.5 0 11 q-6 5.5 0 11" fill="none" stroke="#c39328" stroke-width="1.2"/>
+  <rect x="360" y="7" width="30" height="24" fill="#b9b9b2"/><path d="M366 7 v24 M372 7 v24 M378 7 v24 M384 7 v24" stroke="#8d8d86" stroke-width="1.4"/><rect x="390" y="8" width="26" height="22" rx="5" fill="#e48f8f"/>
+  <text x="300" y="22" font-family="Inter Tight,sans-serif" font-size="9" fill="#5e4612" letter-spacing="1">HB · HUGOPRCH</text></svg></div>
+ <div class="desk" id="dPen"><svg viewBox="0 0 300 30"><ellipse cx="160" cy="25" rx="130" ry="5" fill="rgba(0,0,0,.35)" filter="blur(4px)"/>
+  <path d="M30 6 H250 a10 10 0 0 1 0 18 H30 Z" fill="#1f2a44"/><path d="M30 6 H250 a10 10 0 0 1 9 5 H30 Z" fill="#3a4a72"/><path d="M30 6 L6 15 L30 24 Z" fill="#c9a34f"/><path d="M6 15 L0 15" stroke="#333" stroke-width="2"/>
+  <rect x="150" y="2" width="90" height="5" rx="2.5" fill="#c9a34f"/><rect x="146" y="6" width="6" height="18" fill="#c9a34f"/></svg></div>
+ <div class="desk" id="dLeaf"><svg viewBox="0 0 150 220"><defs><linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0943c"/><stop offset=".6" stop-color="#c0602a"/><stop offset="1" stop-color="#8f3f1e"/></linearGradient></defs>
+  <path d="M75 12 C118 34 136 88 124 140 C114 180 92 196 75 200 C58 196 36 180 26 140 C14 88 32 34 75 12 Z" fill="rgba(0,0,0,.35)" transform="translate(6 8)" filter="blur(5px)"/>
+  <path d="M75 12 C118 34 136 88 124 140 C114 180 92 196 75 200 C58 196 36 180 26 140 C14 88 32 34 75 12 Z" fill="url(#lf)"/>
+  <path d="M75 16 V214" stroke="#6e2f14" stroke-width="2.4" fill="none"/><g stroke="#7a3818" stroke-width="1.3" fill="none" opacity=".8"><path d="M75 50 L40 34 M75 50 L110 34 M75 78 L32 62 M75 78 L118 62 M75 106 L30 94 M75 106 L120 94 M75 134 L34 126 M75 134 L116 126 M75 160 L44 156 M75 160 L106 156"/></g></svg></div>
+
+
+ <!-- COVER -->
+ <section class="spread cover rv">
+  <div class="pg paper">
+   <div class="hand" style="font-size:24px;color:var(--pencil)">Hugo · randonneur &amp; photographe</div>
+   <h1>Carnet de terrain<small>Ce que l'on croise en Auvergne</small></h1>
+   <p class="intro">Les bêtes, les fleurs, l'eau et les volcans que je rencontre en rando. <b>Une page par trouvaille</b>, avec ma photo, ce qu'il faut savoir et le spot sur la carte. Le carnet grossit à chaque sortie.</p>
+   <div class="legend">
+    <div style="color:#7a5a3a"><svg><use href="#i-faune"/></svg>Faune</div>
+    <div style="color:#5b7a3a"><svg><use href="#i-flore"/></svg>Flore</div>
+    <div style="color:#9b3b2b"><svg><use href="#i-champi"/></svg>Champignons</div>
+    <div style="color:#3b6a86"><svg><use href="#i-eau"/></svg>Eau</div>
+    <div style="color:#9a5b2f"><svg><use href="#i-volcan"/></svg>Volcans</div>
+    <div style="color:#5f6f88"><svg><use href="#i-ciel"/></svg>Ciel</div>
+    <div style="color:#7d4a40"><svg><use href="#i-patrimoine"/></svg>Patrimoine</div>
+   </div>
+   <span class="pnum">i</span>
+  </div>
+  <div class="pg paper">
+   <div class="stamp"><div><b id="count">11</b><span>trouvailles<br>en 2026</span></div></div>
+   <figure class="ph" style="width:64%;margin:120px 0 0 12%;transform:rotate(-2.2deg)"><span class="tape t2"></span><span class="tape t3"></span><div class="im" style="aspect-ratio:4/5"><img src="img/04-mer-de-nuages-6-h-35.jpg" alt="Mer de nuages au lever du soleil"></div><figcaption>6 h 35, mer de nuages</figcaption></figure>
+   <div class="note" style="right:40px;bottom:46px;transform:rotate(-4deg);text-align:right">tourne la page →<br><span style="font-size:19px;color:var(--pencil)">clique, glisse ou flèches du clavier</span></div>
+   <svg class="doodle dsk" style="left:36px;bottom:30px;width:330px;height:112px;color:#6b6152" viewBox="0 0 440 150" filter="url(#rough)"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 132 L52 92 L70 104 L118 52 L140 70 L156 58 L208 20 L236 46 L252 38 L300 86 L332 70 L380 112 L440 128"/><path d="M118 52l8 14M208 20l-6 20 10 6M300 86l8 10" stroke-width="1.1"/><path d="M0 142c60-6 120 4 200-2s160 6 240-2" stroke-width="1.1" stroke-dasharray="2 6"/><path d="M196 34c8 4 14 2 22 6" stroke-width="1.1"/></g><text x="196" y="12" font-family="Caveat" font-size="18" fill="currentColor">Sancy 1885 m</text><path d="M206 16 l2 4" stroke="currentColor"/></svg>
+   <span class="pnum">ii</span>
+  </div>
+ </section>
+
+ <div class="tabs" id="tabs"></div>
+ <div id="stage"></div>
+ <div class="nav" id="nav"><button id="prev" type="button">← page</button><span id="pc"></span><button id="next" type="button">page →</button></div>
+ <div id="entries"></div>
+
+ <!-- CALENDAR -->
+ <section class="spread rv" data-cat="tout" id="calendrier">
+  <div class="pg paper">
+   <div class="cat"><svg><use href="#i-eye"/></svg>Quoi voir, mois par mois</div>
+   <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,4.6vw,64px);line-height:1;margin-top:10px">L'année en <span class="serif" style="color:var(--red)">Auvergne</span></h2>
+   <p style="margin-top:18px;color:var(--ink2);max-width:420px">Mon pense-bête pour savoir quoi aller chercher selon la saison. Ce sont des tendances, la météo de montagne décide toujours.</p>
+   <svg class="doodle dsk" viewBox="0 0 200 200" style="left:60px;bottom:70px;width:220px;height:220px;color:#8a7d69" filter="url(#rough)"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="62" stroke-dasharray="3 5"/><path d="M100 22v18M100 160v18M22 100h18M160 100h18"/><path d="M100 48l12 52-12 52-12-52z"/><path d="M100 48l12 52h-24z" fill="currentColor" fill-opacity=".25"/></g><text x="94" y="16" font-family="Caveat" font-size="22" fill="currentColor">N</text></svg>
+   <span class="pnum" id="pcal1"></span>
+  </div>
+  <div class="pg paper"><div class="months" id="months"></div><span class="pnum" id="pcal2"></span></div>
+ </section>
+
+ <p class="end">Carnet en cours… la prochaine page s'écrit à la prochaine sortie.<br><a href="carte.html">Voir tous les spots sur la carte →</a></p>
+</main>
+
+<script>
+const COL={faune:'#7a5a3a',flore:'#5b7a3a',champi:'#9b3b2b',eau:'#3b6a86',volcan:'#9a5b2f',ciel:'#5f6f88',patrimoine:'#7d4a40'};
+const LAB={faune:'Faune',flore:'Flore',champi:'Champignons',eau:'Eau',volcan:'Volcans',ciel:'Ciel',patrimoine:'Patrimoine'};
+const E=[
+ {c:'faune',t:'Le chamois',l:'Rupicapra rupicapra',img:'img/chamois-01.jpg',ar:'2/3',cap:'Deux curieux, massif du Sancy',spot:'val-de-courre',
+  f:[['Où','Les pentes herbeuses et les éboulis du massif du Sancy'],['Quand','Toute l\'année ; le sentier du Val de Courre est ouvert de mai à octobre'],['Taille','Une chèvre de montagne, avec des cornes noires en crochet']],
+  k:'Il n\'est pas d\'ici à l\'origine ! Le chamois a été introduit par l\'homme dans le massif du Sancy, il ne fait pas partie de la faune native de l\'Auvergne.',
+  tip:'Reste sur le sentier et garde tes distances : un chamois dérangé dépense une énergie précieuse, surtout en hiver.'},
+ {c:'faune',t:'Qui est passé par là ?',l:'Une empreinte de canidé',img:'img/empreinte-01.jpg',ar:'3/4',cap:'21 mars 2026, dans la neige',
+  f:[['Indice','Quatre doigts et des griffes bien marquées'],['Suspects','Renard ou chien'],['Quand','Après une chute de neige fraîche, tôt le matin']],
+  k:'Les griffes trahissent la famille : chez les canidés (chien, renard, loup), elles marquent dans la neige. Chez les félins (chat, lynx), elles restent rentrées et ne laissent aucune trace.',
+  tip:'Pose un objet connu à côté (gant, bâton) avant la photo : sans échelle, impossible de comparer la taille.'},
+ {c:'faune',t:'La vache Salers',l:'Bos taurus · race Salers',img:'img/salers-01.jpg',ar:'2/3',cap:'En automne, au pâturage',
+  f:[['Origine','Le Cantal, autour du village de Salers'],['Robe','Rouge acajou, poil long et frisé'],['Repère','De grandes cornes claires en forme de lyre']],
+  k:'Une Salers traite ne donne son lait qu\'en présence de son veau : on l\'attache à la patte de sa mère et il amorce la tétée. Avec ce lait, on fait les fromages AOP Salers et Cantal.',
+  tip:'Les troupeaux pâturent souvent près des sentiers : passe calmement, chien en laisse, et referme bien les barrières.'},
+ {c:'flore',t:'La pensée des montagnes',l:'Viola lutea',img:'img/26-pensees-sauvages.jpg',ar:'4/5',cap:'30 mai 2026',
+  f:[['Où','Les pelouses et prairies d\'altitude'],['Quand','Fin du printemps et début d\'été'],['Couleur','Jaune ou violette, parfois les deux']],
+  k:'« Lutea » veut dire « jaune » en latin… alors que celle-ci est violette ! Cette pensée sauvage peut fleurir en jaune, en violet ou bicolore.',
+  tip:'Photographie-la au ras du sol, sans piétiner autour : ces pelouses d\'altitude sont fragiles.',warn:'Identification faite d\'après photo.'},
+ {c:'flore',t:'La jonquille sauvage',l:'Narcissus (groupe pseudonarcissus)',img:'img/20-au-ras-de-l-herbe.jpg',ar:'4/5',cap:'20 mai 2026, en altitude',
+  f:[['Où','Prairies, lisières et tourbières de moyenne montagne'],['Quand','Au printemps, plus tard quand on monte en altitude'],['Odeur','Sucrée, légèrement miellée']],
+  k:'En janvier 2026, un botaniste a décrit une sous-espèce de jonquille propre au Massif central. Et sur l\'Aubrac voisin, les jonquilles sauvages sont cueillies pour la parfumerie.',
+  tip:'Admire-les sur place : arracher le bulbe tue la plante. Certains départements limitent même la cueillette.'},
+ {c:'flore',t:'L\'anémone des bois',l:'Anemone nemorosa',img:'img/anemone-01.jpg',ar:'3/4',cap:'En sous-bois, au printemps',
+  f:[['Où','Sous-bois de feuillus, au sol frais'],['Quand','Mars à mai, avant que les arbres ne fassent de l\'ombre'],['Attention','Toxique : on regarde, on ne goûte pas']],
+  k:'Elle s\'étend très lentement grâce à ses tiges souterraines. Un grand tapis d\'anémones est donc le signe d\'une forêt restée tranquille pendant des décennies, parfois des siècles.',
+  tip:'Photographie-la par-dessus, à la verticale : ses six « pétales » blancs dessinent une étoile parfaite.'},
+ {c:'flore',t:'Le silène dioïque',l:'Silene dioica',img:'img/silene-dioique-01.jpg',ar:'3/4',cap:'30 mai 2026',
+  f:[['Où','Lisières, haies et prairies fraîches'],['Quand','Du printemps au début de l\'été'],['Repère','Cinq pétales roses fendus en deux']],
+  k:'« Dioïque » veut dire « deux maisons » : chaque plante est soit mâle, soit femelle. Il faut donc des insectes pour porter le pollen d\'un pied à l\'autre.',
+  tip:'Ses pétales fendus donnent l\'impression d\'en avoir dix : compte-les de près !'},
+ {c:'flore',t:'Le silène enflé',l:'Silene vulgaris',img:'img/silene-enfle-01.jpg',ar:'3/4',cap:'30 mai 2026',
+  f:[['Où','Prairies, talus et bords de chemins'],['Quand','Du printemps à la fin de l\'été'],['Surnoms','Claquet, pétard']],
+  k:'Ses surnoms viennent d\'un jeu d\'enfants : on pince le calice gonflé pour y enfermer l\'air, puis on le frappe pour le faire claquer. Dans certaines régions, ses jeunes pousses se cuisinent même comme des épinards.',
+  tip:'Regarde le calice en contre-jour : ses fines nervures forment un vrai petit filet.'},
+ {c:'flore',t:'Le myosotis',l:'Myosotis',img:'img/myosotis-01.jpg',ar:'3/4',cap:'30 mai 2026',
+  f:[['Où','Prairies humides et bords de chemins'],['Quand','Du printemps au début de l\'été'],['Repère','Fleurs bleues de quelques millimètres, cœur jaune']],
+  k:'Son nom vient du grec et veut dire « oreille de souris », à cause de ses petites feuilles poilues. Son autre nom, « ne m\'oubliez pas », viendrait d\'une légende de chevalier.',
+  tip:'Une fleur minuscule : mode macro ou portrait, et fais la mise au point sur le cœur jaune.',warn:'Plusieurs espèces se ressemblent : identifiée jusqu\'au genre.'},
+ {c:'flore',t:'Le salsifis des prés',l:'Tragopogon pratensis',img:'img/salsifis-01.jpg',ar:'3/4',cap:'30 mai 2026, au petit matin',
+  f:[['Où','Prairies et bords de routes'],['Quand','Fin du printemps et été'],['Repère','Longues bractées vertes qui dépassent des pétales']],
+  k:'Ses fleurs s\'ouvrent le matin et se referment vers midi : les Anglais l\'appellent « Jack-va-au-lit-à-midi ». Son nom latin veut dire « barbe de bouc », à cause de ses graines plumeuses.',
+  tip:'Passe le matin : l\'après-midi, tu ne verras qu\'un bouton fermé.'},
+ {c:'flore',t:'La knautie',l:'Knautia',img:'img/knautie-01.jpg',ar:'3/4',cap:'30 mai 2026',
+  f:[['Où','Prairies fleuries et pelouses'],['Quand','Du printemps à la fin de l\'été'],['Repère','Un pompon mauve, les fleurs du bord plus grandes']],
+  k:'Ce « pompon » n\'est pas une fleur mais des dizaines de petites fleurs serrées. Et une espèce porte même le nom de la région : la knautie d\'Auvergne.',
+  tip:'Les papillons l\'adorent : reste immobile quelques minutes, un visiteur finit souvent par se poser.',warn:'Plusieurs knauties se ressemblent : identifiée jusqu\'au genre.'},
+ {c:'champi',t:'L\'amanite tue-mouches',l:'Amanita muscaria',img:'img/amanite-01.jpg',ar:'2/3',cap:'En automne, en sous-bois',
+  f:[['Où','Sous les bouleaux et les épicéas'],['Quand','Fin de l\'été et automne'],['Attention','Toxique ! Ne jamais la cueillir pour la manger']],
+  k:'Son nom vient d\'une vieille astuce : écrasée dans du lait, elle servait à tuer les mouches. Un savant le notait déjà au XIIIe siècle.',
+  tip:'Photographie-la au ras du sol, et sans la toucher.'},
+ {c:'eau',t:'Cascade du Queureuilh',l:'Le Mont-Dore · ≈ 1 030 m',img:'img/queureuilh-03.jpg',ar:'2/3',cap:'28 novembre 2026',spot:'queureuilh',
+  f:[['Hauteur','20 m, d\'un seul jet'],['Roche','Des orgues de basalte : des colonnes formées quand la lave a refroidi'],['Accès','Parking du cimetière paysager, puis 20 min de marche']],
+  k:'Son nom viendrait du mot patois pour « écureuil ». Et un sentier part d\'ici vers une troisième cascade, le Saut du Loup, 1 km plus haut.',
+  tip:'Pose longue au trépied pour l\'effet soyeux. En hiver, prévois des petits crampons : le chemin gèle vite.'},
+ {c:'eau',t:'Cascade du Rossignolet',l:'Le Mont-Dore · ≈ 1 030 m',img:'img/rossignolet-03.jpg',ar:'2/3',cap:'28 novembre 2026',spot:'rossignolet',
+  f:[['Hauteur','7 m, en éventail'],['Roche','Un dépôt de cendres volcaniques'],['Surnom','Le voile de la mariée']],
+  k:'Au pied de la cascade, le murmure du ruisseau rappellerait le chant du rossignol : c\'est de là que vient son nom.',
+  tip:'Fais la boucle « Ronde des cascades » : Rossignolet et Queureuilh en 1 h, parfait en famille.'},
+ {c:'eau',t:'La Grande Cascade',l:'Le Mont-Dore · ≈ 1 270 m',img:'img/grande-cascade-01.jpg',ar:'9/16',cap:'6 juin 2026, au drone',spot:'cascade',
+  f:[['Hauteur','32 m'],['Source','Le plateau de la Durbise, à 1 450 m'],['Accès','≈ 1 h 30 aller-retour depuis le Mont-Dore']],
+  k:'L\'eau saute par-dessus d\'anciennes coulées de lave empilées, épaisses d\'une quarantaine de mètres. C\'est l\'une des plus hautes cascades d\'Auvergne.',
+  tip:'Le sentier est raide et glissant : bonnes chaussures obligatoires. En été, des brebis gardées par des chiens de protection pâturent au-dessus.'},
+ {c:'eau',t:'Le lac Pavin',l:'Besse-et-Saint-Anastaise · 1 197 m',img:'img/pavin-02.jpg',ar:'3/4',cap:'6 novembre 2026, hêtres roux',spot:'pavin',
+  f:[['Profondeur','92 m, le plus profond d\'Auvergne'],['Surface','44 ha, presque un cercle parfait'],['Âge','Environ 6 900 ans']],
+  k:'C\'est le plus jeune volcan de France métropolitaine, et le seul lac de France dont les eaux du fond ne se mélangent jamais avec celles de la surface. Son nom viendrait de l\'occitan « Pavent », « le terrible ».',
+  tip:'Début novembre, les hêtres deviennent orange autour du cratère. Viens tôt, la brume reste accrochée à la rive.'},
+ {c:'eau',t:'Le lac de Servière',l:'Orcival · 1 200 m',img:'img/serviere-02.jpg',ar:'3/4',cap:'9 novembre 2026, au drone',spot:'serviere',
+  f:[['Type','Un maar : un cratère creusé par une explosion volcanique'],['Surface','15,5 ha'],['Profondeur','26 m']],
+  k:'Un maar naît quand la lave qui remonte rencontre une nappe d\'eau : la vapeur fait exploser le sol et laisse un cratère, qui se remplit ensuite d\'eau.',
+  tip:'Le tour du lac est très facile. Depuis le ciel, il ressemble à un œil sombre au milieu des sapins.'},
+ {c:'eau',t:'Le lac de Guéry',l:'Monts Dore · ≈ 1 250 m',img:'img/guery-aube-01.jpg',ar:'9/16',cap:'30 mai 2026, à l\'aube',spot:'guery',
+  f:[['Titre','Le plus haut lac d\'Auvergne'],['Surface','26 ha'],['Profondeur','17 m']],
+  k:'Son histoire mélange tout : un glacier a creusé la cuvette, puis une coulée de lave a barré la vallée et fait monter l\'eau.',
+  tip:'Baignade, bivouac et stationnement le long du lac sont interdits : gare-toi au col de Guéry.'},
+ {c:'volcan',t:'Le puy de Pariou',l:'Chaîne des Puys · 1 209 m',img:'img/pariou-01.jpg',ar:'9/16',cap:'18 juillet 2026, au drone',spot:'pariou',
+  f:[['Cratère','Presque parfaitement rond, environ 90 m de profondeur'],['Âge','Environ 9 500 ans'],['Type','Un cône de scories (volcan de type strombolien)']],
+  k:'Son cratère est un cercle presque parfait d\'environ 200 m de diamètre, creusé sur 90 m de profondeur. On en fait le tour par le haut : depuis 2022, il est interdit d\'y descendre pour laisser le sol et la végétation se reconstituer.',
+  tip:'Monte par le sentier nord pour arriver par surprise au bord du cratère : le puy de Dôme se dresse juste derrière.'},
+ {c:'volcan',t:'Le puy de Dôme',l:'Chaîne des Puys · 1 465 m',img:'img/pdd-01.jpg',ar:'3/4',cap:'14 novembre 2026, au lever',spot:'puy-de-dome',
+  f:[['Type','Un dôme de lave, fait d\'une roche appelée domite'],['Âge','Environ 11 000 ans'],['Label','Patrimoine mondial de l\'UNESCO depuis 2018']],
+  k:'Les Romains y avaient construit un temple dédié à Mercure, dieu des routes et du commerce. On en voit encore les vestiges au sommet.',
+  tip:'Au lever, le soleil rasant allume le sommet pendant que la plaine reste dans l\'ombre.'},
+ {c:'volcan',t:'Le puy de Sancy',l:'Monts Dore · 1 885 m',img:'img/sancy-06.jpg',ar:'3/4',cap:'27 novembre 2026, premières neiges',spot:'sancy',
+  f:[['Titre','Plus haut sommet du Massif central'],['Type','Un stratovolcan, formé de 5 millions à 250 000 ans avant nous'],['Rivière','La Dore et la Dogne y naissent et forment la Dordogne']],
+  k:'En occitan, on l\'appelle le « Puèi de la Crotz », le mont de la Croix.',
+  tip:'Pour le lever de soleil au-dessus des nuages, vérifie la météo la veille : il faut un anticyclone et des nuages bas.'},
+ {c:'volcan',t:'Le puy de l\'Angle',l:'Monts Dore · 1 738 m',img:'img/angle-croix-01.jpg',ar:'3/4',cap:'21 mars 2026, face au Sancy enneigé',spot:'puy-de-l-angle',
+  f:[['Accès','Montée courte mais raide depuis le col de la Croix Saint-Robert'],['Sommet','Une croix sur un tas de pierres'],['Vue','Le Sancy, la Chaîne des Puys, les lacs de Guéry et Chambon']],
+  k:'Il ouvre une crête de quatre sommets que l\'on peut enchaîner : puy de l\'Angle, puy de Barbier, puy de la Monne et puy de la Tache.',
+  tip:'En hiver, la crête est exposée au vent et souvent glacée : crampons et coupe-vent.'},
+ {c:'ciel',t:'La mer de nuages',l:'Phénomène météo',img:'img/04-mer-de-nuages-6-h-35.jpg',ar:'4/5',cap:'18 août 2026, Cézallier',spot:'cezallier',
+  f:[['Cause','Une inversion de température'],['Quand','Surtout par temps anticyclonique, souvent en hiver'],['Où','Au-dessus des vallées, depuis les sommets']],
+  k:'D\'habitude, l\'air se refroidit en montant. Mais parfois, de l\'air froid et humide reste coincé en bas sous de l\'air plus doux : il forme une couche de nuages bas, et les sommets dépassent comme des îles.',
+  tip:'En bas, il fait gris et froid ; en haut, grand soleil. Si la vallée est dans le brouillard, monte !'},
+ {c:'patrimoine',t:'Le château d\'Alleuze',l:'Gorges de la Truyère · Cantal',img:'img/alleuze-03.jpg',ar:'3/4',cap:'Vu au drone',spot:'alleuze',
+  f:[['Époque','Construit au milieu du XIIIe siècle'],['Pour qui','Les évêques de Clermont'],['Site','Un éperon rocheux au-dessus de la Truyère']],
+  k:'Pendant la guerre de Cent Ans, le chef de bande Bernard de Garlan s\'en empare pour le compte des Anglais. En 1405, les habitants de Saint-Flour le démantèlent… puis un procès les oblige à le reconstruire !',
+  tip:'Vu du drone, ses tours se détachent sur les gorges, avec le lac de Grandval en contrebas.'},
+ {c:'patrimoine',t:'Le temple de Mercure',l:'Sommet du puy de Dôme · 1 435 m',img:'img/temple-mercure-01.jpg',ar:'2/3',cap:'Au sommet du puy de Dôme',spot:'puy-de-dome',
+  f:[['Époque','Construit au milieu du IIe siècle'],['Pour qui','Mercure, dieu des voyageurs et du commerce'],['Titre','Le plus grand sanctuaire de montagne de la Gaule romaine']],
+  k:'Il a été redécouvert en 1872, quand on a creusé les fondations d\'un observatoire météo au sommet. Ses murs ont été restaurés entre 2013 et 2024.',
+  tip:'Monte tôt le matin : la lumière rasante fait ressortir la texture des pierres volcaniques.'},
+ {c:'patrimoine',t:'Montpeyroux',l:'Val d\'Allier · Puy-de-Dôme',img:'img/montpeyroux-01.jpg',ar:'3/4',cap:'Au drone, en automne',spot:'montpeyroux',
+  f:[['Label','Un des Plus Beaux Villages de France depuis 1989'],['Pierre','L\'arkose, une pierre blonde extraite sur place'],['Repère','Son donjon du XIIIe siècle']],
+  k:'C\'était un village de vignerons : vers 1880, le Puy-de-Dôme était le 3e département producteur de vin de France. Les terrasses sous le village sont de nouveau cultivées en vigne.',
+  tip:'Monte au donjon : la vue file de la Chaîne des Puys au Sancy.'}
+];
+
+const DECO={
+ faune:`<svg class="deco dband" viewBox="0 0 600 130" preserveAspectRatio="xMidYMax meet"><use href="#s-sapin" x="20" y="22" width="50" height="100"/><use href="#s-sapin" x="62" y="40" width="40" height="80"/><use href="#s-puys" x="0" y="0" width="600" height="130"/><use href="#s-sapin" x="510" y="30" width="46" height="92"/><use href="#s-herbes" x="250" y="70" width="110" height="55"/></svg>`,
+ flore:`<svg class="deco dband" viewBox="0 0 600 130" preserveAspectRatio="xMidYMax meet"><use href="#s-herbes" x="0" y="74" width="120" height="56"/><use href="#s-fleur" x="90" y="0" width="70" height="130"/><use href="#s-herbes" x="220" y="74" width="120" height="56"/><use href="#s-clochette" x="420" y="0" width="64" height="130"/><use href="#s-fougere" x="520" y="0" width="56" height="130"/></svg>`,
+ champi:`<svg class="deco dband" viewBox="0 0 600 130" preserveAspectRatio="xMidYMax meet"><use href="#s-sapin" x="10" y="20" width="50" height="104"/><use href="#s-champi" x="80" y="60" width="90" height="68"/><use href="#s-fougere" x="470" y="0" width="56" height="130"/><use href="#s-champi" x="380" y="70" width="70" height="56"/><use href="#s-herbes" x="220" y="74" width="120" height="56"/></svg>`,
+ eau:`<svg class="deco dband" viewBox="0 0 600 130" preserveAspectRatio="xMidYMax meet"><use href="#s-sapin" x="14" y="10" width="54" height="108"/><use href="#s-sapin" x="58" y="34" width="42" height="84"/><use href="#s-vagues" x="80" y="70" width="440" height="50"/><use href="#s-fougere" x="530" y="4" width="54" height="124"/></svg>`,
+ volcan:`<svg class="deco dband" viewBox="0 0 600 130" preserveAspectRatio="xMidYMax meet"><use href="#s-puys" x="0" y="0" width="600" height="130"/></svg>`,
+ ciel:`<svg class="deco dband" viewBox="0 0 600 130" preserveAspectRatio="xMidYMax meet"><use href="#s-nuages" x="0" y="0" width="600" height="120"/></svg>`,
+ patrimoine:`<svg class="deco dband" viewBox="0 0 600 130" preserveAspectRatio="xMidYMax meet"><use href="#s-tour" x="0" y="0" width="600" height="130"/></svg>`};
+const SIDE={faune:['s-sapin','s-fougere'],flore:['s-fleur','s-clochette'],champi:['s-fougere','s-champi'],eau:['s-fougere','s-sapin'],volcan:['s-herbes','s-sapin'],ciel:['s-sapin','s-herbes'],patrimoine:['s-fougere','s-sapin']};
+const sideSvg=(id,cls)=>`<svg class="deco side ${cls}" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid meet"><use href="#${id}" x="0" y="0" width="90" height="160"/></svg>`;
+const STK={'Cascade du Queureuilh':['st-ticket.webp','right',190],'Cascade du Rossignolet':['st-feuille.webp','left',70],'La Grande Cascade':['st-ticket.webp','left',190],'Le lac Pavin':['st-lacs.webp','right',120],'Le lac de Guéry':['st-lacs.webp','left',120],'Le lac de Servière':['st-feuille.webp','right',70],'Le puy de Sancy':['st-1885.webp','right',190],'Le puy de Dôme':['st-puys.webp','left',130],'Le puy de Pariou':['st-puys.webp','right',130],'La mer de nuages':['st-nuages.webp','right',200],'Le chamois':['st-puys.webp','right',120],'La pensée des montagnes':['st-feuille.webp','right',70],'L\'anémone des bois':['st-feuille.webp','left',70],'Le château d\'Alleuze':['st-feuille.webp','right',70]};
+const ARROW=`<svg viewBox="0 0 40 40"><path d="M6 36 C10 22 18 12 30 8 M30 8 l-10 0 M30 8 l-3 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const NOTE={'Le chamois':'pense-bête : jumelles, et rester sous le vent','Qui est passé par là ?':'la prochaine fois, poser un gant à côté pour l\'échelle !','La vache Salers':'refermer les barrières derrière moi','La pensée des montagnes':'revenir fin juin, chercher les jaunes','La jonquille sauvage':'on admire… on ne cueille pas !','L\'anémone des bois':'fleurit avant que les arbres aient leurs feuilles','Le silène dioïque':'compter : 5 pétales, pas 10 !','Le silène enflé':'essayer de faire claquer le calice','Le myosotis':'mode macro, mise au point sur le cœur','Le salsifis des prés':'passer AVANT midi !','La knautie':'attendre les papillons','L\'amanite tue-mouches':'<b>ne pas toucher</b>, juste photographier','Cascade du Queureuilh':'trépied + pose longue','Cascade du Rossignolet':'boucle d\'1 h avec le Queureuilh','La Grande Cascade':'chaussures qui accrochent, ça glisse','Le lac Pavin':'début novembre = hêtres orange','Le lac de Servière':'vu du drone : un œil dans les sapins','Le lac de Guéry':'se garer au col, pas le long du lac','Le puy de Pariou':'monter par le sentier nord','Le puy de Dôme':'au lever, le sommet s\'allume en premier','Le puy de Sancy':'vérifier la mer de nuages la veille','Le puy de l\'Angle':'crampons + coupe-vent en hiver','La mer de nuages':'vallée dans le brouillard ? on monte !','Le château d\'Alleuze':'revenir au coucher du soleil','Le temple de Mercure':'monter tôt, lumière rasante','Montpeyroux':'monter en haut du donjon'};
+const ROT=[-2.2,1.8,-1.4,2.4,-1.8,1.2];
+const ent=document.getElementById('entries');
+let pn=1;
+E.forEach((e,i)=>{
+ const col=COL[e.c], r=ROT[i%ROT.length], flip=i%2===1;
+ const photo=`<div class="pg paper photo">
+   <svg class="wash" viewBox="0 0 400 400" style="left:8%;top:10%;width:84%;height:80%"><g filter="url(#water)"><ellipse cx="200" cy="200" rx="150" ry="170" fill="${col}" fill-opacity=".16"/><ellipse cx="240" cy="160" rx="80" ry="90" fill="${col}" fill-opacity=".10"/></g></svg>
+   <figure class="ph" style="position:relative;z-index:1;width:${e.ar==='2/3'?'62%':e.ar==='9/16'?'50%':e.ar==='3/2'?'86%':'74%'};margin:${e.ar==='2/3'||e.ar==='9/16'?'10px':e.ar==='3/2'?'90px':'30px'} auto 0;transform:rotate(${r}deg)"><span class="tape t1"></span><div class="im" style="aspect-ratio:${e.ar}"><img loading="lazy" src="${e.img}" alt="${e.t}"></div><figcaption>${e.cap}</figcaption></figure>
+   ${NOTE[e.t]?`<div class="hnote">${ARROW}<span>${NOTE[e.t]}</span></div>`:''}
+   <div style="height:170px"></div>
+   <div class="bgtopo" style="background-image:url(img/carnet/topo-${i%6+1}.webp)"></div>
+   <div class="bgband" style="background-image:url(img/carnet/${e.c==='flore'||e.c==='champi'?'band-herbier':'band-foret'}.webp)"></div>
+   ${STK[e.t]?`<img class="stk" src="img/carnet/${STK[e.t][0]}" alt="" style="${STK[e.t][1]}:12px;top:14px;width:${STK[e.t][2]}px">`:''}
+   <span class="pnum"></span></div>`;
+ const text=`<div class="pg paper lines entry">
+   <div class="cat" style="color:${col}"><svg><use href="#i-${e.c}"/></svg>${LAB[e.c]} · n° ${String(i+1).padStart(2,'0')}</div>
+   <h2>${e.t}</h2><div class="latin">${e.l}</div>
+   <svg class="underline" viewBox="0 0 220 14" filter="url(#rough)"><path d="M2 9c40-6 90-6 140-2s60 2 76-3" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/></svg>
+   <dl class="facts">${e.f.map(x=>`<div class="fact"><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
+   <div class="know"><h4>Le saviez-vous ?</h4><p>${e.k}</p></div>
+   <div class="tip"><svg style="color:${col}"><use href="#i-eye"/></svg><span>${e.tip}</span></div>
+   ${e.warn?`<div class="hand" style="margin-top:10px;font-size:19px;color:var(--pencil)">* ${e.warn}</div>`:''}
+   ${e.spot?`<a class="go" href="carte.html#${e.spot}"><svg width="24" height="24"><use href="#i-pin"/></svg>Voir le spot sur la carte</a>`:''}
+   ${i%5===2?'<div class="cafe" style="right:-30px;bottom:40px"></div>':''}
+   <span class="pnum"></span></div>`;
+ const s=document.createElement('section');s.className='spread rv';s.dataset.cat=e.c;
+ s.innerHTML=flip?text+photo:photo+text; ent.appendChild(s);
+});
+// fix page number position classes when flipped (first child = left)
+document.querySelectorAll('#entries .pnum').forEach(x=>x.textContent=pn++);
+document.getElementById('count').textContent=E.length;
+document.getElementById('pcal1').textContent=pn++;document.getElementById('pcal2').textContent=pn++;
+
+// tabs + feuilletage
+const stage=document.getElementById('stage');
+const cover=document.querySelector('section.cover');
+document.querySelectorAll('.desk').forEach(d=>stage.appendChild(d));
+const SP=[cover,...document.querySelectorAll('#entries .spread'),document.getElementById('calendrier')];
+SP.forEach(sp=>{const pgs=sp.querySelectorAll(':scope>.pg');pgs[0].classList.add('L');pgs[pgs.length-1].classList.add('R');
+ sp.classList.add('in');stage.appendChild(sp);
+ const a=document.createElement('div');a.className='corner nx';a.title='Page suivante';a.onclick=()=>turn(1);pgs[pgs.length-1].appendChild(a);
+ const b=document.createElement('div');b.className='corner pv';b.title='Page précédente';b.onclick=()=>turn(-1);pgs[0].appendChild(b);});
+document.querySelectorAll('.cover .note').forEach(n=>{n.style.cursor='pointer';n.onclick=()=>turn(1)});
+let list=SP.slice(),pos=0,busy=false;
+const narrow=()=>matchMedia('(max-width:900px)').matches;
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// objets du bureau : tirés au hasard à chaque page
+const SLOTS={
+ dCompass:[{left:'-118px',top:'140px',r:0,z:0},{left:'-104px',bottom:'60px',r:-12,z:0},{right:'-110px',top:'110px',r:14,z:0},{right:'-96px',bottom:'90px',r:8,z:0}],
+ dPencil:[{right:'-255px',top:'260px',r:-78,z:6},{left:'-255px',top:'240px',r:96,z:6},{right:'-160px',bottom:'30px',r:-22,z:6},{left:'-240px',bottom:'170px',r:70,z:6}],
+ dPen:[{right:'-185px',top:'120px',r:80,z:6},{left:'-185px',top:'320px',r:-100,z:6},{right:'-180px',bottom:'220px',r:100,z:6},{left:'-180px',top:'90px',r:-80,z:6}],
+ dLeaf:[{left:'-96px',bottom:'20px',r:-14,z:6},{right:'-80px',top:'30px',r:24,z:6},{left:'-84px',top:'60px',r:-34,z:0},{right:'-70px',bottom:'10px',r:40,z:6}]};
+const SIDE_OF=o=>o.left?'L'+(o.top?'T':'B'):'R'+(o.top?'T':'B');
+let lastDesk=[];
+function desk(){const ids=Object.keys(SLOTS);const n=Math.random()<.25?1:Math.random()<.75?2:3;
+ const pool=ids.filter(x=>!lastDesk.includes(x)).sort(()=>Math.random()-.5).concat(ids.filter(x=>lastDesk.includes(x)).sort(()=>Math.random()-.5));
+ const pick=pool.slice(0,n),used=new Set();
+ ids.forEach(id=>document.getElementById(id).classList.remove('on'));
+ pick.forEach(id=>{const el=document.getElementById(id);const opts=SLOTS[id].filter(o=>!used.has(SIDE_OF(o)));const o=(opts.length?opts:SLOTS[id])[Math.floor(Math.random()*(opts.length||SLOTS[id].length))];used.add(SIDE_OF(o));
+  setTimeout(()=>{['left','right','top','bottom'].forEach(p=>el.style[p]=o[p]||'');el.style.rotate=(o.r+Math.round(Math.random()*10-5))+'deg';el.style.zIndex=o.z;el.classList.add('on')},350)});
+ lastDesk=pick;}
+function show(k){if(typeof desk==='function')desk();SP.forEach(x=>x.classList.remove('cur','tin','tback'));list[k].classList.add('cur');pos=k;
+ document.getElementById('pc').textContent=(k+1)+' / '+list.length;
+ document.getElementById('prev').disabled=k===0;document.getElementById('next').disabled=k===list.length-1;
+ list[k].querySelector('.corner.nx').style.display=k===list.length-1?'none':'';
+ list[k].querySelector('.corner.pv').style.display=k===0?'none':'';}
+function clonePg(p){const c=p.cloneNode(true);c.querySelectorAll('.corner').forEach(x=>x.remove());const w=document.createElement('div');w.className=p.parentElement.className.replace(/\b(cur|tin|tback|rv)\b/g,'')+' wrap';w.appendChild(c);return w}
+function turn(d){const k=pos+d;if(busy||k<0||k>=list.length)return;
+ const cur=list[pos],nxt=list[k];
+ if(narrow()||red){show(k);if(!red){nxt.classList.add(d>0?'tin':'tback')}
+  const top=stage.getBoundingClientRect().top+scrollY-110;if(scrollY>top)scrollTo({top,behavior:'smooth'});return}
+ busy=true;const h1=cur.offsetHeight;
+ const cL=clonePg(cur.querySelector('.pg.L')),cR=clonePg(cur.querySelector('.pg.R'));
+ show(k);const h2=nxt.offsetHeight,H=Math.max(h1,h2);nxt.style.minHeight=H+'px';
+ const nL=clonePg(nxt.querySelector('.pg.L')),nR=clonePg(nxt.querySelector('.pg.R'));
+ const ov=document.createElement('div');ov.className='flipov';ov.style.height=H+'px';
+ const half=document.createElement('div');half.className='half';half.style[d>0?'left':'right']='0';half.appendChild(d>0?cL:cR);
+ const leaf=document.createElement('div');leaf.className='leaf';leaf.style[d>0?'left':'right']='50%';leaf.style.transformOrigin=d>0?'left center':'right center';
+ const f=document.createElement('div');f.className='face';f.appendChild(d>0?cR:cL);
+ const bk=document.createElement('div');bk.className='face bk';bk.appendChild(d>0?nL:nR);
+ const sh=document.createElement('div');sh.className='shade s1';sh.style.background=d>0?'linear-gradient(90deg,rgba(0,0,0,.5),transparent 60%)':'linear-gradient(270deg,rgba(0,0,0,.5),transparent 60%)';f.appendChild(sh);
+ leaf.append(f,bk);ov.append(half,leaf);stage.appendChild(ov);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{leaf.classList.add('go');leaf.style.transform=d>0?'rotateY(-180deg)':'rotateY(180deg)'}));
+ setTimeout(()=>{ov.remove();nxt.style.minHeight='';busy=false},1000);
+ const top=stage.getBoundingClientRect().top+scrollY-110;if(scrollY>top+40)scrollTo({top,behavior:'smooth'});}
+document.getElementById('prev').onclick=()=>turn(-1);document.getElementById('next').onclick=()=>turn(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
+let tx=0,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dy)<70)turn(dx<0?1:-1)},{passive:true});
+const cats=['tout',...Object.keys(LAB)];const tabs=document.getElementById('tabs');
+cats.forEach(c=>{const n=c==='tout'?E.length:E.filter(e=>e.c===c).length;
+ const b=document.createElement('button');b.className='tab'+(c==='tout'?' on':'');b.innerHTML=(c==='tout'?'Tout le carnet':LAB[c])+`<i>${n}</i>`;
+ b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  list=c==='tout'?SP.slice():SP.filter(x=>x.dataset.cat===c);show(c==='tout'?1:0);
+  const top=stage.getBoundingClientRect().top+scrollY-110;scrollTo({top,behavior:'smooth'})};
+ tabs.appendChild(b)});
+show(0);
+
+// calendar
+const M=[['Janvier','Givre au lever et cascades prises par la glace.'],['Février','Raquettes sur les crêtes, ciel souvent limpide.'],['Mars','Dernières neiges en haut, premiers bourgeons en bas.'],['Avril','Les jonquilles arrivent dans les prairies.'],['Mai','Jonquilles et pensées en altitude, estives qui verdissent.'],['Juin','Les fleurs des estives, les jours les plus longs.'],['Juillet','Levers de soleil au sommet, bivouacs.'],['Août','Nuits étoilées, et mers de nuages au petit matin.'],['Septembre','Le brame du cerf commence, lumière dorée.'],['Octobre','Les hêtres deviennent roux autour des lacs.'],['Novembre','Premières neiges sur le Sancy.'],['Décembre','Mers de nuages par anticyclone, crêtes givrées.']];
+const now=new Date().getMonth();
+document.getElementById('months').innerHTML=M.map((m,i)=>`<div class="mo${i===now?' now':''}"><h5>${m[0]}</h5><p>${m[1]}</p></div>`).join('');
+
+
+// intro : le carnet s'ouvre tout seul (une seule fois)
+(function(){const el=document.getElementById('intro');if(!el)return;
+ let seen=false;try{seen=localStorage.getItem('carnetOuvert')==='1'}catch(e){}
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(seen||reduce||location.hash){el.remove();return}
+ document.body.classList.add('intro');
+ const end=()=>{if(!el.isConnected)return;el.classList.add('gone');document.body.classList.remove('intro');try{localStorage.setItem('carnetOuvert','1')}catch(e){}setTimeout(()=>el.remove(),750)};
+ const go=()=>el.classList.add('open');
+ setTimeout(go,800);const tEnd=setTimeout(end,5800);setTimeout(()=>el.classList.add('hint'),2600);
+ document.getElementById('skip').onclick=end;
+ el.onclick=e=>{if(e.target.id==='skip')return;if(!el.classList.contains('open')){go();return}clearTimeout(tEnd);end()};
+})();
+
+// graduations de la boussole
+(function(){const g=document.getElementById('ticks');if(!g)return;let h='';for(let a=0;a<360;a+=10){const r=a%90===0?62:a%30===0?66:70,R=76,t=a*Math.PI/180;h+=`<line x1="${100+Math.sin(t)*r}" y1="${100-Math.cos(t)*r}" x2="${100+Math.sin(t)*R}" y2="${100-Math.cos(t)*R}" stroke="#5a4a36" stroke-width="${a%30===0?1.6:1}"/>`}g.innerHTML=h})();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
