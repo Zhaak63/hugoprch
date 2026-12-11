@@ -138,6 +138,14 @@ nav.solid{background:rgba(12,12,11,.78);backdrop-filter:blur(10px);padding-top:1
 .feature .cap p{font-size:clamp(26px,3.4vw,48px);letter-spacing:-.03em;line-height:1.05;max-width:760px}
 .feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.7))}
 /* BRANDS */
+.year{padding:130px 28px 30px;display:grid;grid-template-columns:1fr 2fr;gap:40px}
+.year h3{font-weight:400;font-size:clamp(28px,3.6vw,52px);line-height:1.08;letter-spacing:-.03em}
+.year h3 .serif{color:var(--accent)}
+.year .stats{grid-template-columns:repeat(4,1fr);margin-top:50px}
+.year .stats strong{font-size:clamp(34px,3.3vw,54px);white-space:nowrap}
+.year .stats em{display:block;font-style:normal;font-size:12px;color:var(--accent);margin-top:6px;letter-spacing:.04em}
+.year .src{display:block;margin-top:28px;color:var(--mute);font-size:12px}
+@media (max-width:820px){.year{grid-template-columns:1fr;padding:90px 20px 20px}.year .stats{grid-template-columns:1fr 1fr}}
 .brands{padding:130px 28px;display:grid;grid-template-columns:1fr 2fr;gap:40px}
 .svc{border-top:1px solid var(--line)}
 .svc-row{display:grid;grid-template-columns:60px 1fr 1.3fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .4s}
@@ -291,6 +299,20 @@ footer{border-top:1px solid var(--line);padding:100px 28px 28px}
 <section class="feature" id="feature">
   <video autoplay muted loop playsinline preload="metadata" poster="img/pavin-drone-poster.jpg" aria-label="Le drone traverse les nuages au-dessus du lac Pavin"><source src="img/pavin-drone.mp4" type="video/mp4"></video>
   <div class="cap"><p>Traverser la couche, <span class="serif">et le Pavin apparaît.</span></p><span class="label" style="color:#ccc">Lac Pavin au drone — 6 novembre 2026</span></div>
+</section>
+
+<section class="year" id="annee">
+  <div class="label reveal">2026 sur le terrain</div>
+  <div>
+    <h3 class="reveal">567 km en Auvergne, <span class="serif">juste pour le bonheur de vos yeux.</span></h3>
+    <div class="stats">
+      <div class="reveal"><strong data-count="567" data-suf=" km" data-dec="0">567 km</strong><small>Parcourus à pied</small><em>+31 % vs 2025</em></div>
+      <div class="reveal"><strong data-count="20665" data-suf=" m" data-dec="0">20 665 m</strong><small>De dénivelé positif, presque 11 fois le Sancy</small><em>+32 % vs 2025</em></div>
+      <div class="reveal"><strong data-count="73" data-suf="" data-dec="0">73</strong><small>Jours sur les sentiers</small><em>+38 % vs 2025</em></div>
+      <div class="reveal"><strong data-count="104" data-suf=" h" data-dec="0">104 h</strong><small>De marche</small><em>+23 % vs 2025</em></div>
+    </div>
+    <small class="src">Activités enregistrées sur Strava, bilan de l'année 2026</small>
+  </div>
 </section>
 
 <section class="brands" id="marques">
